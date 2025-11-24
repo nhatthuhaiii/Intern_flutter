@@ -23,7 +23,7 @@ class _ScreenOrboardingState extends State<ScreenOrboarding> {
     return SafeArea(
       child: Scaffold(
 
-        body: Container(
+        body:  Container(
           height: MediaQuery.of(context).size.height,
           width:MediaQuery.of(context).size.width,
           child: Stack(
