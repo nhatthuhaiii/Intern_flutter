@@ -92,7 +92,7 @@ class _MyHomePageState extends State<MyHomePage> {
         builder:(context,snapshot){
 
             if(snapshot.connectionState ==ConnectionState.waiting){
-              return Scaffold(  body: CircularProgressIndicator());
+              return  Scaffold(  body: CircularProgressIndicator());
             }
             else
             if(snapshot.data == true){

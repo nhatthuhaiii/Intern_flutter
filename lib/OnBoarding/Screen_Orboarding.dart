@@ -24,7 +24,7 @@ class _ScreenOrboardingState extends State<ScreenOrboarding> {
       child: Scaffold(
 
         body:  Container(
-          height: MediaQuery.of(context).size.height,
+          height:  MediaQuery.of(context).size.height,
           width:MediaQuery.of(context).size.width,
           child: Stack(
 
