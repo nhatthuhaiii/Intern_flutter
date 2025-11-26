@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:provider/provider.dart';
 
 import 'package:temp/utils.dart';
 
@@ -14,102 +16,101 @@ class Screen_Register extends StatefulWidget {
 
 class _Screen_RegisterState extends State<Screen_Register> {
   TextEditingController email = TextEditingController();
-  TextEditingController pass =TextEditingController();
+  TextEditingController pass = TextEditingController();
   TextEditingController fullname = TextEditingController();
-  TextEditingController repass =TextEditingController();
+  TextEditingController repass = TextEditingController();
   bool showpass = true;
-  bool showrepass= true;
+  bool showrepass = true;
 
   @override
   void dispose() {
     // TODO: implement dispose
     super.dispose();
 
-  email.dispose();
-  pass.dispose();
-  fullname.dispose();
-  repass.dispose();
-
+    email.dispose();
+    pass.dispose();
+    fullname.dispose();
+    repass.dispose();
   }
-
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(child:
-
-    GestureDetector(
-      onTap: (){
+    double height = MediaQuery.of(context).size.height;
+    double width = MediaQuery.of(context).size.width;
+    return SafeArea(
+        child: GestureDetector(
+      onTap: () {
         FocusScope.of(context).unfocus();
       },
       child: Scaffold(
-          appBar:AppBar(),
-        body:Container(
+        appBar: AppBar(),
+        body: Container(
           height: MediaQuery.of(context).size.height,
           width: MediaQuery.of(context).size.width,
           child: SingleChildScrollView(
             child: Column(
               children: [
-
-
-
                 Container(
-
                   child: Column(
-
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Container(
-                          margin:EdgeInsets.only(left: 29,top: 30,bottom: 20),
-                          child: Text("Sign up",style: TextStyle(fontSize: 24),)),
+                          margin:
+                              EdgeInsets.only(left: 29, top: 30, bottom: 20),
+                          child: Text(
+                            "Sign up",
+                            style: TextStyle(fontSize: 24),
+                          )),
 
                       Container(
-                        height: 56,
-                        width: 317,
-                        margin: EdgeInsets.only(left: 28,right: 30,bottom: 20),
-
-
-
+                        height: height * 56 / 812,
+                        width: width * 317 / 375,
+                        margin:
+                            EdgeInsets.only(left: 28, right: 30, bottom: 20),
                         child: TextField(
                           controller: fullname,
-
                           decoration: InputDecoration(
                             hintText: "Your Name",
-                            hintStyle: TextStyle(fontSize: 14,color: Color(0xFF747688)),
-                            contentPadding: EdgeInsets.only(left: 15,top: 17,bottom: 17),
-                            prefixIcon: Icon(Icons.person_3_outlined,color:Color(0xFF747688) ,),
-                            border: OutlineInputBorder(
-
-                                borderRadius: BorderRadius.circular(10.0),
-                                borderSide: BorderSide(color:Color(0xFF747688) )
+                            hintStyle: TextStyle(
+                                fontSize: 14, color: Color(0xFF747688)),
+                            contentPadding:
+                                EdgeInsets.only(left: 15, top: 17, bottom: 17),
+                            prefixIcon: Icon(
+                              Icons.person_3_outlined,
+                              color: Color(0xFF747688),
                             ),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                                borderSide:
+                                    BorderSide(color: Color(0xFF747688))),
                           ),
-                        ),),
+                        ),
+                      ),
                       Container(
-                        height: 56,
-                        width: 317,
-                        margin: EdgeInsets.only(left: 28,right: 30,bottom: 20),
-
-
-
+                        height: height * 56 / 812,
+                        width: width * 317 / 375,
+                        margin:
+                            EdgeInsets.only(left: 28, right: 30, bottom: 20),
                         child: TextField(
                           controller: email,
-
+                          keyboardType: TextInputType.emailAddress,
                           decoration: InputDecoration(
                             hintText: "abc@gmail.com",
-                            hintStyle: TextStyle(fontSize: 14,color: Color(0xFF747688)),
-                            contentPadding: EdgeInsets.only(left: 15,top: 17,bottom: 17),
-                            prefixIcon: Icon(Icons.mail_outline,color:Color(0xFF747688) ,),
-                            border: OutlineInputBorder(
-
-                                borderRadius: BorderRadius.circular(10.0),
-                                borderSide: BorderSide(color:Color(0xFF747688) )
+                            hintStyle: TextStyle(
+                                fontSize: 14, color: Color(0xFF747688)),
+                            contentPadding:
+                                EdgeInsets.only(left: 15, top: 17, bottom: 17),
+                            prefixIcon: Icon(
+                              Icons.mail_outline,
+                              color: Color(0xFF747688),
                             ),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                                borderSide:
+                                    BorderSide(color: Color(0xFF747688))),
                           ),
-                        ),),
-
-
-
-
+                        ),
+                      ),
 
                       // Container(
                       //   margin:EdgeInsets.only(left: 28,right: 30,bottom: 19),
@@ -203,35 +204,44 @@ class _Screen_RegisterState extends State<Screen_Register> {
                       //   ),
                       // ),
                       Container(
-                        height: 56,
-                        width: 317,
-                        margin: EdgeInsets.only(left: 28,right: 30,bottom: 20),
-
-
-
+                        height: height * 56 / 812,
+                        width: width * 317 / 375,
+                        margin:
+                            EdgeInsets.only(left: 28, right: 30, bottom: 20),
                         child: TextField(
                           controller: pass,
                           obscureText: showpass,
-
+                          keyboardType: TextInputType.visiblePassword,
                           decoration: InputDecoration(
                             hintText: "Password",
-                            hintStyle: TextStyle(fontSize: 14,color: Color(0xFF747688)),
-                            contentPadding: EdgeInsets.only(left: 15,top: 17,bottom: 17),
-                            prefixIcon: Icon(Icons.lock_outline,color:Color(0xFF747688) ,),
-                              suffixIcon: IconButton(onPressed: (){
-
-                                setState(() {
-                                  showpass = !showpass;
-                                });
-                              }, icon:showpass ? Icon(Icons.visibility,color: Color(0xFF747688)) : Icon(Icons.visibility_off,color: Color(0xFF747688),) )
-,
-                              border: OutlineInputBorder(
-
-                                borderRadius: BorderRadius.circular(10.0),
-                                borderSide: BorderSide(color:Color(0xFF747688) )
+                            hintStyle: TextStyle(
+                                fontSize: 14, color: Color(0xFF747688)),
+                            contentPadding:
+                                EdgeInsets.only(left: 15, top: 17, bottom: 17),
+                            prefixIcon: Icon(
+                              Icons.lock_outline,
+                              color: Color(0xFF747688),
                             ),
+                            suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    showpass = !showpass;
+                                  });
+                                },
+                                icon: showpass
+                                    ? Icon(Icons.visibility,
+                                        color: Color(0xFF747688))
+                                    : Icon(
+                                        Icons.visibility_off,
+                                        color: Color(0xFF747688),
+                                      )),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                                borderSide:
+                                    BorderSide(color: Color(0xFF747688))),
                           ),
-                        ),),
+                        ),
+                      ),
                       // Container(
                       //   height: 56,
                       //   width: 317,
@@ -302,33 +312,41 @@ class _Screen_RegisterState extends State<Screen_Register> {
                       //   ),
                       // ),
                       Container(
-                        height: 56,
-                        width: 317,
-                        margin: EdgeInsets.only(left: 28,right: 30,bottom: 20),
-
-
-
+                        height: height * 56 / 812,
+                        width: width * 317 / 375,
+                        margin:
+                            EdgeInsets.only(left: 28, right: 30, bottom: 20),
                         child: TextField(
                           controller: repass,
+                          keyboardType: TextInputType.visiblePassword,
                           obscureText: showrepass,
-
                           decoration: InputDecoration(
                             hintText: "Re Password",
-                            hintStyle: TextStyle(fontSize: 14,color: Color(0xFF747688)),
-                            contentPadding: EdgeInsets.only(left: 15,top: 17,bottom: 17),
-                            prefixIcon: Icon(Icons.lock_outline,color:Color(0xFF747688) ,),
-                            suffixIcon: IconButton(onPressed: (){
-
-                              setState(() {
-                                showrepass = !showrepass;
-                              });
-                            }, icon:showrepass ? Icon(Icons.visibility,color: Color(0xFF747688)) : Icon(Icons.visibility_off,color: Color(0xFF747688),) )
-                            ,
-                            border: OutlineInputBorder(
-
-                                borderRadius: BorderRadius.circular(10.0),
-                                borderSide: BorderSide(color:Color(0xFF747688) )
+                            hintStyle: TextStyle(
+                                fontSize: 14, color: Color(0xFF747688)),
+                            contentPadding:
+                                EdgeInsets.only(left: 15, top: 17, bottom: 17),
+                            prefixIcon: Icon(
+                              Icons.lock_outline,
+                              color: Color(0xFF747688),
                             ),
+                            suffixIcon: IconButton(
+                                onPressed: () {
+                                  setState(() {
+                                    showrepass = !showrepass;
+                                  });
+                                },
+                                icon: showrepass
+                                    ? Icon(Icons.visibility,
+                                        color: Color(0xFF747688))
+                                    : Icon(
+                                        Icons.visibility_off,
+                                        color: Color(0xFF747688),
+                                      )),
+                            border: OutlineInputBorder(
+                                borderRadius: BorderRadius.circular(10.0),
+                                borderSide:
+                                    BorderSide(color: Color(0xFF747688))),
                           ),
                         ),
                       ),
@@ -360,122 +378,161 @@ class _Screen_RegisterState extends State<Screen_Register> {
                       //   ),
                       // ),
 
-
-
-
-
-
-
-                      SizedBox(height: 18,),
+                      SizedBox(
+                        height: 18,
+                      ),
                       Container(
-                        margin: EdgeInsets.only(left: 52,right: 52),
-                        height: 58,
-                        width: 271,
-                        decoration: BoxDecoration(color: Color(0xFF5669FF)
-                            ,
+                        margin: EdgeInsets.only(left: 52, right: 52),
+                        height: height * 58 / 812,
+                        width: width * 271 / 375,
+                        decoration: BoxDecoration(
+                            color: (email.text.isNotEmpty &&
+                                    pass.text.isNotEmpty &&
+                                    pass.text == repass.text &&
+                                    fullname.text.isNotEmpty)
+                                ? Color(0xFF5669FF)
+                                : Colors.white,
                             borderRadius: BorderRadius.circular(10)),
                         child: InkWell(
-                          onTap: () async {
-                            bool success = false ;
-                            Utils? a = Utils()  ;
+                          onTap: email.text.isEmpty &&
+                                  pass.text.isEmpty &&
+                                  pass.text == repass.text &&
+                                  fullname.text.isEmpty
+                              ? null
+                              : () async {
+                                  bool success = false;
 
 
-                            success  = await  a.SignUpWithEmail(email.text, pass.text);
+                                 success = await  context.read<Utils>().writeFirebase(
+                                      email: email.text,
+                                      password: pass.text,
+                                      name: fullname.text);
 
-                            print(success);
+                                  print(success);
 
-                            if(success == true)
-                            {
-                              Navigator.push(context,MaterialPageRoute(builder: (context)=>ScreenVerifi(email: email.text,)));
-                            }
-                            else {
-                              SnackBar a = SnackBar(content: Text("808"));
-                              ScaffoldMessenger.of(context).showSnackBar(a);
-
-                            }
-
-
-                          },
+                                  if (success == true) {
+                                    Navigator.push(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (context) => ScreenVerifi(
+                                                  email: email.text,
+                                                )));
+                                  } else {
+                                    SnackBar a = SnackBar(content: Text("808"));
+                                    ScaffoldMessenger.of(context)
+                                        .showSnackBar(a);
+                                  }
+                                },
                           child: Row(
-
                             children: [
-
                               Container(
-                                  margin:EdgeInsets.only(top: 18,bottom: 19,left: 102),
-                                  child: Text("SIGN UP",style: TextStyle(color: Colors.white),)),
+                                  margin: EdgeInsets.only(
+                                      top: 18, bottom: 19, left: 102),
+                                  child: Text(
+                                    "SIGN UP",
+                                    style: TextStyle(
+                                        color: (email.text.isNotEmpty &&
+                                                pass.text.isNotEmpty &&
+                                                pass.text == repass.text &&
+                                                fullname.text.isNotEmpty)
+                                            ? Colors.white
+                                            : Colors.black),
+                                  )),
                               Spacer(),
                               Container(
-                                  height: 30,
-                                  width: 30,
                                   decoration: BoxDecoration(
-                                      color:Color(0xFF3D56F0),
-                                      borderRadius: BorderRadius.circular(30)
-                                  )
-                                  ,
-                                  margin: EdgeInsets.only(right: 14,top: 14,bottom: 14),
-                                  child: Icon(Icons.arrow_forward,color: Colors.white,size: 30,))
-
-
+                                      color: (email.text.isNotEmpty &&
+                                              pass.text.isNotEmpty &&
+                                              pass.text == repass.text &&
+                                              fullname.text.isNotEmpty)
+                                          ? Color(0xFF3D56F0)
+                                          : Colors.white,
+                                      borderRadius: BorderRadius.circular(30)),
+                                  margin: EdgeInsets.only(
+                                      right: 14, top: 14, bottom: 14),
+                                  child: Icon(
+                                    Icons.arrow_forward,
+                                    color: (email.text.isNotEmpty &&
+                                            pass.text.isNotEmpty &&
+                                            pass.text == repass.text &&
+                                            fullname.text.isNotEmpty)
+                                        ? Colors.white
+                                        : Colors.black,
+                                    size: 26,
+                                  ))
                             ],
                           ),
                         ),
                       ),
 
-                      SizedBox(height: 34,),
-                      Center(child: Text("OR",style: TextStyle(fontSize: 16),)),
-                      SizedBox(height: 5,),
+                      SizedBox(
+                        height: 34,
+                      ),
+                      Center(
+                          child: Text(
+                        "OR",
+                        style: TextStyle(fontSize: 16),
+                      )),
+                      SizedBox(
+                        height: 5,
+                      ),
                       InkWell(
-                        onTap: (){
-
-
-
-                        },
-
+                        onTap: () {},
                         child: Container(
-                          margin:EdgeInsets.only(left: 40),
-                          height: 56,
-                          width:273,
+                          margin: EdgeInsets.only(left: 40),
+                          height: height * 56 / 812,
+                          width: width * 295 / 375,
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(20.0),
-                              border: Border.all(color: Colors.black12)
-                          ),
+                              border: Border.all(color: Colors.black12)),
                           padding: EdgeInsets.only(left: 60),
-                          child:  Row(
+                          child: Row(
                             children: [
-                              Image.asset("assets/Group 18559 (1).png",height: 26,width: 26,),
-                              SizedBox(width: 10,),
+                              Image.asset(
+                                "assets/Group 18559 (1).png",
+                                height: 26,
+                                width: 26,
+                              ),
+                              SizedBox(
+                                width: 10,
+                              ),
                               Text(" Log in with Google")
                             ],
                           ),
                         ),
                       ),
                       Container(
-                        margin: EdgeInsets.only(left: 78,top: 20),
+                        margin: EdgeInsets.only(left: 78, top: 20),
                         child: Row(
                           children: [
-                            Center(child: Text("Already have an account?",style: TextStyle(fontSize: 16),)),
-                            SizedBox(width: 5,),
+                            Center(
+                                child: Text(
+                              "Already have an account?",
+                              style: TextStyle(fontSize: 16),
+                            )),
+                            SizedBox(
+                              width: 5,
+                            ),
                             InkWell(
-                              onTap: (){
-                                Navigator.push(context, MaterialPageRoute(builder: (context)=>Screen_login()));
+                              onTap: () {
+                                Navigator.push(
+                                    context,
+                                    MaterialPageRoute(
+                                        builder: (context) => Screen_login()));
                               },
-                              child: Text("Sign In",style: TextStyle(color: Colors.blue,fontSize: 16),),
+                              child: Text(
+                                "Sign In",
+                                style:
+                                    TextStyle(color: Colors.blue, fontSize: 16),
+                              ),
                             )
                           ],
                         ),
                       )
-
-
-
                     ],
                   ),
                 ),
-
-
-
               ],
-
-
             ),
           ),
         ),
